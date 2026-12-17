@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earth Login Experience</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="universe">
+    <div class="stars stars-one"></div>
+    <div class="stars stars-two"></div>
+
+    <section class="earth-screen" id="earthScreen">
+      <header class="heading">
+        <h1>WELCOME TO EARTH</h1>
+        <p>Explore beyond boundaries</p>
+      </header>
+
+      <button class="earth-button" id="earthButton"
+              type="button" aria-label="Open the login page">
+        <span class="earth">
+          <span class="earth-texture"></span>
+          <span class="earth-shadow"></span>
+          <span class="earth-atmosphere"></span>
+        </span>
+      </button>
+
+      <p class="click-text">CLICK THE EARTH TO CONTINUE</p>
+    </section>
+
+    <section class="login-screen" id="loginScreen" aria-hidden="true">
+      <div class="login-card">
+        <div class="logo">✦</div>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to continue your journey</p>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email"
+                   placeholder="Enter your email" autocomplete="username" required>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password" required>
+          </div>
+
+          <div class="options">
+            <label class="remember">
+              <input type="checkbox" name="remember">
+              <span>Remember me</span>
+            </label>
+            <a href="#" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <button class="sign-in" type="submit">Sign In</button>
+        </form>
+
+        <p class="signup">Don't have an account? <a href="#" id="createLink">Create account</a></p>
+        <button class="back-button" id="backButton" type="button">← Back to Earth</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const earthButton = document.getElementById("earthButton");
+    const backButton = document.getElementById("backButton");
+    const universe = document.querySelector(".universe");
+    const earthScreen = document.getElementById("earthScreen");
+    const loginScreen = document.getElementById("loginScreen");
+    const loginForm = document.getElementById("loginForm");
+    const formMessage = document.getElementById("formMessage");
+
+    function showLogin() {
+      universe.classList.add("login-open");
+      loginScreen.setAttribute("aria-hidden", "false");
+      document.getElementById("email").focus({ preventScroll: true });
+    }
+
+    function showEarth() {
+      universe.classList.remove("login-open");
+      loginScreen.setAttribute("aria-hidden", "true");
+      formMessage.textContent = "";
+      earthButton.focus();
+    }
+
+    earthButton.addEventListener("click", showLogin);
+    backButton.addEventListener("click", showEarth);
+
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      formMessage.textContent =
+        "Demo page only — connect this form to a secure authentication service to sign in.";
+    });
+
+    document.getElementById("forgotLink").addEventListener("click", function (event) {
+      event.preventDefault();
+      formMessage.textContent = "Password recovery is not configured in this demo.";
+    });
+
+    document.getElementById("createLink").addEventListener("click", function (event) {
+      event.preventDefault();
+      formMessage.textContent = "Account creation is not configured in this demo.";
+    });
+  </script>
+</body>
+</html>
